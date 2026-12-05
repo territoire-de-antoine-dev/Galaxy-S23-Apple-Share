@@ -1,49 +1,81 @@
-# OpenDrop S23 📱
+# OpenDrop S23
 
-Prototype Android open source de partage de fichiers entre un **Galaxy S23** et Safari sur iPhone/iPad/Mac. L'application est conçue pour Android moderne et dispose d'un module de recherche **AWDL expérimental volontairement inactif**.
+**English** · [Français](README.fr.md)
 
-> **État actuel : v0.2.0, code non encore validé sur appareils physiques.**
-> Ce n'est **pas** un client AirDrop natif : aucun appareil iOS ne verra le S23 dans le menu AirDrop.
+OpenDrop S23 is an open-source Android prototype for two-way file sharing between a Samsung Galaxy S23 and Apple devices over a local Wi-Fi network. The Apple device uses Safari; no companion iOS app or root access is required.
 
-## Fonctionnalités implémentées dans le code
+> **Alpha (0.2.0): physical-device validation is pending.** The current transport is a browser-based HTTP portal, not native Apple AirDrop or Google Quick Share interoperability. The S23 will not appear in Apple's AirDrop menu.
 
-- Application Kotlin / Jetpack Compose avec interface de transfert.
-- Serveur HTTP local actif seulement après appui sur « Activer le partage », maintenu par un service au premier plan.
-- Association depuis Safari par QR code contenant un secret aléatoire.
-- **Galaxy → iPhone** : choisir des fichiers, les télécharger dans Safari.
-- **iPhone → Galaxy** : choisir des fichiers dans Safari, puis accepter **chaque** réception sur le S23.
-- Réception dans **Téléchargements/OpenDrop S23**, limite de **500 Mio par fichier**.
-- Cible du menu « Partager » Android pour les fichiers et les contacts transmis en vCard.
-- Informations matérielles en lecture seule ; aucun accès root n'est demandé.
-- Workflow GitHub Actions permettant de compiler un **APK debug**.
+## Features implemented in source
 
-## Installer / tester
+- Kotlin and Jetpack Compose interface.
+- User-initiated local HTTP server running in a foreground service.
+- QR-code pairing with a randomly generated session secret.
+- Galaxy to Apple: select files on Android and download them in Safari.
+- Apple to Galaxy: upload files in Safari, with explicit approval for each incoming file on Android.
+- Incoming files saved to `Downloads/OpenDrop S23`; 500 MiB maximum per file.
+- Android share-sheet support for files and vCard contacts.
+- Read-only hardware diagnostics; no root access requested.
+- Experimental AWDL research boundary, intentionally disabled.
 
-1. Dans l'onglet [Actions](../../actions), ouvrir un workflow « Build Android APK » **réussi**.
-2. Ouvrir « Artifacts », télécharger `OpenDrop-S23-debug`, extraire l'APK puis l'installer sur le S23. Autoriser l'installation pour l'application utilisée si Android le demande.
-3. Connecter le Galaxy et l'iPhone au **même Wi-Fi privé**, sans isolation des clients.
-4. Ouvrir OpenDrop S23 et toucher **Activer le partage**.
-5. Sur l'iPhone, scanner le QR code avec l'appareil photo et ouvrir le lien dans Safari.
-6. Pour **envoyer vers l'iPhone** : choisir des fichiers sur le Galaxy, puis toucher « Actualiser la liste » et « Télécharger » dans Safari.
-7. Pour **recevoir depuis l'iPhone** : sélectionner un fichier dans Safari, toucher « Envoyer », puis garder l'application Android visible pour **accepter** la demande.
+## Download and installation
 
-Si l'iPhone ne peut pas joindre le Galaxy, désactiver le VPN, vérifier que les deux appareils sont bien sur le même réseau et vérifier la configuration d'isolation Wi-Fi du routeur.
+Check [GitHub Releases](../../releases) for published alpha APKs. Alternatively, open a successful **Build Android APK** run in [GitHub Actions](../../actions), download the `OpenDrop-S23-debug` artifact, extract the APK and install it. Android may ask you to authorize installation from the application used to open it. Builds are debug-signed, not production releases. Android 10 (API 29) or later is required by the build configuration; compatibility outside the target device is not established.
 
-## ⚠️ Sécurité
+## Quick start
 
-**La connexion utilise HTTP sans TLS : elle n'est pas chiffrée.** Même si les requêtes nécessitent un secret d'association aléatoire et l'acceptation des fichiers reçus, les fichiers et le secret restent accessibles à quelqu'un capable de surveiller le réseau. **Ne pas l'utiliser pour des documents privés ou sensibles, ni sur des réseaux publics.** Pas de redirection de port, pas d'exposition Internet.
+1. Connect the Galaxy S23 and an iPhone, iPad or Mac to the same trusted private Wi-Fi network without client isolation.
+2. Open OpenDrop S23 and tap **Activer le partage** (Start sharing).
+3. Scan the displayed QR code with the Apple device and open the link in Safari.
+4. To send from the Galaxy, select files on Android; refresh the list in Safari and download a file.
+5. To receive on the Galaxy, select a file in Safari and submit it. Keep the Android app visible and approve the incoming transfer.
+6. Stop sharing when finished to invalidate the session secret.
 
-Les fichiers proposés sont accessibles à toute personne disposant du QR code tant que le serveur est actif. Appuyer sur **Arrêter le partage** pour invalider le secret. Ne pas utiliser comme coffre-fort ou outil de sauvegarde.
+If the portal cannot be reached, check client isolation, VPN routing and whether both devices are on the same local network.
 
-## KernelSU et AWDL
+## Architecture
 
-L'application ne requiert **aucune** permission root pour les transferts actuels. Le répertoire `app/src/main/java/dev/territoireantoine/appleshare/experimental/` réserve une interface pour un futur moteur AWDL, mais n'implémente **pas** AirDrop. Avant un prototype natif, il faut vérifier si le pilote Wi-Fi de la variante exacte du S23 permet les trames et la synchronisation nécessaires. KernelSU ne garantit pas ce point.
+```mermaid
+flowchart LR
+    A["Galaxy S23 / Compose UI"] --> B["Foreground transfer service"]
+    B --> C["Local HTTP server"]
+    C <-->|"Wi-Fi / HTTP"| D["Safari on Apple device"]
+    A --> E["Android share sheet / MediaStore"]
+```
 
-Voir [l'architecture](docs/ARCHITECTURE.md).
+See [technical architecture](docs/ARCHITECTURE.md) for the session model, transport and AWDL feasibility gates.
 
-## Build / contribution
+## Security and limitations
 
-- Android Gradle Plugin **8.7.3**
-- Gradle **8.9**, JDK **17**, Android SDK **35**
-- Exécution : `gradle :app:assembleDebug`
-- L'APK généré par CI est un debug build, pas une version de production.
+**HTTP is unencrypted.** Anyone able to monitor the network may intercept file contents and the pairing secret. Use only a trusted private network and non-sensitive test files. Never expose the server to the Internet or forward its port.
+
+The QR code grants access to offered files while the session is active. Treat it as a credential, do not publish live QR codes, and stop sharing after use. Incoming files require explicit approval. This prototype is not a secure backup or file vault.
+
+Native AWDL/AirDrop is not implemented. The experimental interface is intentionally inactive. KernelSU is not required for LAN transfers and does not guarantee driver compatibility for native AWDL.
+
+## Validation status
+
+| Check | Status |
+| --- | --- |
+| Galaxy S23 (SM-S911U1) | Physical test pending |
+| Safari on iPhone/iPad/Mac | Physical test pending |
+| QR pairing and bidirectional transfer | End-to-end test pending |
+| Native AirDrop / AWDL | Not implemented |
+
+See the [physical-device test checklist](docs/TESTING.md). Screenshots will be added after a real transfer is documented.
+
+## Build from source
+
+Requirements: JDK 17, Gradle 8.9, Android SDK 35, Android Gradle Plugin 8.7.3.
+
+```bash
+gradle :app:assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/`. The [CI workflow](.github/workflows/android.yml) produces a debug APK when compilation succeeds.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, bug reports and validation requirements. Licensed under the [MIT License](LICENSE).
+
+This independent project is not affiliated with Apple, Samsung or Google.
