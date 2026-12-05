@@ -1,6 +1,6 @@
 # OpenDrop S23 v0.2.0-alpha
 
-Initial public alpha candidate for browser-based local file sharing between a Galaxy S23 and Apple devices.
+Initial public alpha for browser-based local file sharing between a Galaxy S23 and Apple devices.
 
 ## Included in source
 
@@ -10,10 +10,13 @@ Initial public alpha candidate for browser-based local file sharing between a Ga
 - 500 MiB per-file upload limit and storage in Downloads/OpenDrop S23.
 - Read-only hardware diagnostics; no root required.
 
+## Physical-device validation
+
+Tested on Galaxy S23 (SM-S911U1): the maintainer confirmed successful physical testing of local file sharing with Safari on December 5, 2026. Exact Apple hardware, software versions, APK hash and individual results were not supplied. See the [validation record](https://github.com/territoire-de-antoine-dev/Galaxy-S23-Apple-Share/blob/main/docs/TESTING.md).
+
 ## Important limitations
 
 - Debug-signed APK; not a production release.
-- Physical Galaxy S23 and Safari end-to-end testing is pending.
 - No native AirDrop / AWDL or Quick Share interoperability.
 - HTTP is unencrypted: trusted private Wi-Fi and non-sensitive test files only.
 

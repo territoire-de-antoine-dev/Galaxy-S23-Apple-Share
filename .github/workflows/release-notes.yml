@@ -1,0 +1,25 @@
+name: Synchronize alpha release notes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/RELEASE-v0.2.0-alpha.md'
+      - '.github/workflows/release-notes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-notes:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update published notes without replacing the APK or tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit v0.2.0-alpha --notes-file docs/RELEASE-v0.2.0-alpha.md

@@ -4,7 +4,7 @@
 
 Prototype Android open source de partage de fichiers entre un **Galaxy S23** et Safari sur iPhone/iPad/Mac. L'application est conçue pour Android moderne et dispose d'un module de recherche **AWDL expérimental volontairement inactif**.
 
-> **État actuel : v0.2.0, code non encore validé sur appareils physiques.**
+> **État actuel : v0.2.0 alpha, testé sur Galaxy S23 (SM-S911U1).** Le mainteneur confirme que le partage local avec Safari fonctionne sur appareils physiques.
 > Ce n'est **pas** un client AirDrop natif : aucun appareil iOS ne verra le S23 dans le menu AirDrop.
 
 ## Fonctionnalités implémentées dans le code
@@ -21,7 +21,9 @@ Prototype Android open source de partage de fichiers entre un **Galaxy S23** et 
 
 ## Installer / tester
 
-Voir aussi les [Releases GitHub](../../releases) pour les APK alpha publiés.
+**[Télécharger OpenDrop S23 v0.2.0-alpha (APK)](https://github.com/territoire-de-antoine-dev/Galaxy-S23-Apple-Share/releases/download/v0.2.0-alpha/OpenDrop-S23-v0.2.0-alpha.apk)** · [Notes de version et empreinte SHA-256](../../releases/tag/v0.2.0-alpha)
+
+Les étapes 1 et 2 ci-dessous constituent une méthode alternative via GitHub Actions. Avec l'APK de la release, installez-le puis passez directement à l'étape 3.
 
 1. Dans l'onglet [Actions](../../actions), ouvrir un workflow « Build Android APK » **réussi**.
 2. Ouvrir « Artifacts », télécharger `OpenDrop-S23-debug`, extraire l'APK puis l'installer sur le S23. Autoriser l'installation pour l'application utilisée si Android le demande.
@@ -47,7 +49,9 @@ Voir [l'architecture](docs/ARCHITECTURE.md).
 
 ## Validation et contribution
 
-Voir le [protocole de test physique](docs/TESTING.md) et le [guide de contribution](CONTRIBUTING.md). Les captures seront ajoutées après un test réel. Licence [MIT](LICENSE).
+Le 5 décembre 2026, le mainteneur a confirmé le bon fonctionnement du partage local avec Safari sur son Galaxy S23 (SM-S911U1). Le modèle Apple exact, les versions logicielles, l'empreinte de l'APK testé et les résultats détaillés n'ont pas été communiqués. Il s'agit d'une validation déclarée par le mainteneur, et non d'une certification indépendante.
+
+Voir le [rapport et protocole de test physique](docs/TESTING.md) et le [guide de contribution](CONTRIBUTING.md). Les captures d'écran réelles n'ont pas encore été fournies. Licence [MIT](LICENSE).
 
 ## Build / contribution
 

@@ -4,7 +4,7 @@
 
 OpenDrop S23 is an open-source Android prototype for two-way file sharing between a Samsung Galaxy S23 and Apple devices over a local Wi-Fi network. The Apple device uses Safari; no companion iOS app or root access is required.
 
-> **Alpha (0.2.0): physical-device validation is pending.** The current transport is a browser-based HTTP portal, not native Apple AirDrop or Google Quick Share interoperability. The S23 will not appear in Apple's AirDrop menu.
+> **Alpha (0.2.0): Tested on Galaxy S23 (SM-S911U1).** The maintainer reports successful physical-device testing of local file sharing with Safari. The current transport is a browser-based HTTP portal, not native Apple AirDrop or Google Quick Share interoperability. The S23 will not appear in Apple's AirDrop menu.
 
 ## Features implemented in source
 
@@ -20,7 +20,9 @@ OpenDrop S23 is an open-source Android prototype for two-way file sharing betwee
 
 ## Download and installation
 
-Check [GitHub Releases](../../releases) for published alpha APKs. Alternatively, open a successful **Build Android APK** run in [GitHub Actions](../../actions), download the `OpenDrop-S23-debug` artifact, extract the APK and install it. Android may ask you to authorize installation from the application used to open it. Builds are debug-signed, not production releases. Android 10 (API 29) or later is required by the build configuration; compatibility outside the target device is not established.
+**[Download OpenDrop S23 v0.2.0-alpha (APK)](https://github.com/territoire-de-antoine-dev/Galaxy-S23-Apple-Share/releases/download/v0.2.0-alpha/OpenDrop-S23-v0.2.0-alpha.apk)** · [Release notes and SHA-256 checksum](../../releases/tag/v0.2.0-alpha)
+
+Alternatively, open a successful **Build Android APK** run in [GitHub Actions](../../actions), download the `OpenDrop-S23-debug` artifact, extract the APK and install it. Android may ask you to authorize installation from the application used to open it. Builds are debug-signed, not production releases. Android 10 (API 29) or later is required by the build configuration; compatibility outside the target device is not established.
 
 ## Quick start
 
@@ -57,12 +59,14 @@ Native AWDL/AirDrop is not implemented. The experimental interface is intentiona
 
 | Check | Status |
 | --- | --- |
-| Galaxy S23 (SM-S911U1) | Physical test pending |
-| Safari on iPhone/iPad/Mac | Physical test pending |
-| QR pairing and bidirectional transfer | End-to-end test pending |
+| Galaxy S23 (SM-S911U1) | Tested successfully on physical hardware (maintainer report) |
+| Safari on an Apple device | Local file sharing reported working by the maintainer |
+| QR pairing and file transfer | Physical workflow reported working; individual test records not supplied |
 | Native AirDrop / AWDL | Not implemented |
 
-See the [physical-device test checklist](docs/TESTING.md). Screenshots will be added after a real transfer is documented.
+The maintainer confirmed successful physical testing on December 5, 2026. The exact Apple device model, OS/browser versions, tested APK hash and individual test measurements have not been recorded. This is a maintainer-reported result, not an independent compatibility certification.
+
+See the [validation record and reproducible test checklist](docs/TESTING.md). Real screenshots of the Android and Safari interfaces have not yet been supplied.
 
 ## Build from source
 
