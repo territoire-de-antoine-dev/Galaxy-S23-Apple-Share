@@ -47,5 +47,3 @@ Voir [l'architecture](docs/ARCHITECTURE.md).
 - Gradle **8.9**, JDK **17**, Android SDK **35**
 - Exécution : `gradle :app:assembleDebug`
 - L'APK généré par CI est un debug build, pas une version de production.
-
-Licence à définir avant contributions externes. N'utilisez pas les logos ou visuels propriétaires d'Apple dans les redistributions.
